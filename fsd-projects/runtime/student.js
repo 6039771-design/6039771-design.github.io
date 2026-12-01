@@ -61,10 +61,10 @@ function filterObjects(type) {
 
 
 
-function moveGameObjects(objectList) {
+function moveGameObjects(gameObjects) {
   // TODO 6: Move all game objects of a single type based on speeds
-  for (var i = 0; i < objectList.length; i++) {
-    var currentObject = objectList[i];
+  for (var i = 0; i < gameObjects.length; i++) {
+    var currentObject = gameObjects[i];
     currentObject.x = currentObject.x + currentObject.speed - levelSpeed;
   }
 }
