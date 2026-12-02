@@ -1,10 +1,10 @@
 function moveScenery() {
-   // TODO 2: Move background scenery based on current level speed
- for (var i = 0; i < scenery.building.instances.length; i++) {
+  // TODO 2: Move background scenery based on current level speed
+  for (var i = 0; i < scenery.building.instances.length; i++) {
     var buildingInstance = scenery.building.instances[i];
     buildingInstance.x += buildingInstance.speedX + currentLevel.speed;
 
-   
+
     if (buildingInstance.x + buildingInstance.width < 0) {
       buildingInstance.x = scenery.building.loopWidth;
     }
@@ -61,23 +61,58 @@ function filterObjects(type) {
 
 
 
+
 function moveGameObjects(gameObjects) {
   // TODO 6: Move all game objects of a single type based on speeds
   for (var i = 0; i < gameObjects.length; i++) {
     var currentObject = gameObjects[i];
-    currentObject.x = currentObject.x + currentObject.speed - levelSpeed;
+    currentObject.x += currentObject.speed;
+    currentObject.x -= currentLevel.speed;
   }
 }
 
 
+
+
 function handleProjectileCollisions() {
   // TODO 8: Handle collisions between projectiles and enemies
+  for (var i = 0; i < gameObjects.length; i++) {
+    var currentObject = gameObjects[i];
+
+    for (var j = 0; j < projectiles.length; j++) {
+      var currentProjectile = projectiles[j];
+
+      if (isCollidingWithProjectile(currentProjectile, currentObject)) {
+
+      }
+    }
+  }
 }
+
+
 
 function handleHallebotGenericCollisions() {
   // TODO 9: Handle collisions between Hallebot and game objects
+
+  for (let i = 0; i < gameObjects.length; i++) {
+    const currentObject = gameObjects[i];
+
+    if (currentObject.type !== "platform") {
+      if (isGenericCollision(currentObject)) {
+        handleHallebotGenericCollision(i);
+      }
+    }
+  }
 }
+
 
 function triggerLevelTransition() {
   // TODO 10: Transition to the next level or show win screen
+  currentLevelIndex++;
+  currentLevel = levels[currentLevelIndex];
+  gameObjects = [];
+
+  if (currentLevelIndex >= levels.length) {
+    player.winConditionMet = true;
+  }
 }

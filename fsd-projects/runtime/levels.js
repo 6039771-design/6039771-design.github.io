@@ -31,7 +31,11 @@ const LEVELS = [
         hp: 0,
       },
 
-      { type: "goal", kind: "flag", x: 2000, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 2000, y: groundY },
+      { type: "enemy", kind: "bug", x: 2200, y: groundY },
+      { type: "powerup", kind: "healthUp", x: 1850, y: groundY - 50 },
+      { type: "goal", kind: "flag", x: 2600, y: groundY },
+
     ],
   },
   {
@@ -65,9 +69,63 @@ const LEVELS = [
       },
 
       { type: "goal", kind: "flag", x: 2250, y: groundY },
+      // Add 4 more obstacles (to reach 5 total)
+      { type: "obstacle", kind: "spikes", x: 500, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 900, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 1300, y: groundY },
+      { type: "obstacle", kind: "spikes", x: 1900, y: groundY },
+
+      // Add 4 more enemies (to reach 5 total)
+      { type: "enemy", kind: "bug", x: 700, y: groundY },
+      { type: "enemy", kind: "bug", x: 1100, y: groundY },
+      { type: "enemy", kind: "bug", x: 1400, y: groundY },
+      { type: "enemy", kind: "bug", x: 2000, y: groundY },
+
+      // Add 2 more powerups (to reach 3 total)
+      { type: "powerup", kind: "healthUp", x: 800, y: groundY - 140 },
+      { type: "powerup", kind: "healthUp", x: 1200, y: groundY - 120 },
     ],
-  },
+  }, {
+    name: "Level 3: The Final Challenge",
+    speed: 4, // Adjust scrolling speed as needed
+    gameObjects: [
+      // --- 7 OBSTACLES (e.g., spikes) ---
+      { type: "obstacle", kind: "spikes", x: 500, y: groundY - 48 },
+      { type: "obstacle", kind: "spikes", x: 900, y: groundY - 48 },
+      { type: "obstacle", kind: "spikes", x: 1300, y: groundY - 48 },
+      { type: "obstacle", kind: "spikes", x: 1700, y: groundY - 48 },
+      { type: "obstacle", kind: "spikes", x: 2100, y: groundY - 48 },
+      { type: "obstacle", kind: "spikes", x: 2500, y: groundY - 48 },
+      { type: "obstacle", kind: "spikes", x: 2900, y: groundY - 48 },
+
+      // --- 5 PLATFORMS (Check your DEFAULT_VALUES for your platform kind name) ---
+      { type: "platform", kind: "platform", x: 650, y: groundY - 120 },
+      { type: "platform", kind: "platform", x: 1100, y: groundY - 150 },
+      { type: "platform", kind: "platform", x: 1550, y: groundY - 120 },
+      { type: "platform", kind: "platform", x: 2000, y: groundY - 180 },
+      { type: "platform", kind: "platform", x: 2450, y: groundY - 140 },
+
+      // --- 4 POWERUPS (Check your DEFAULT_VALUES for your powerup kind name) ---
+      { type: "powerup", kind: "health", x: 700, y: groundY - 170 },
+      { type: "powerup", kind: "health", x: 1400, y: groundY - 100 },
+      { type: "powerup", kind: "health", x: 2050, y: groundY - 230 },
+      { type: "powerup", kind: "health", x: 2700, y: groundY - 100 },
+
+      // --- 6 ENEMIES (e.g., bug) ---
+      { type: "enemy", kind: "bug", x: 800, y: groundY - 75 },
+      { type: "enemy", kind: "bug", x: 1200, y: groundY - 75 },
+      { type: "enemy", kind: "bug", x: 1650, y: groundY - 75 },
+      { type: "enemy", kind: "bug", x: 2200, y: groundY - 75 },
+      { type: "enemy", kind: "bug", x: 2600, y: groundY - 75 },
+      { type: "enemy", kind: "bug", x: 3000, y: groundY - 75 },
+
+      // --- 1 GOAL (Placed near the end of the level) ---
+      { type: "goal", kind: "goal", x: 3300, y: groundY - 100 }
+    ]
+  }
+
 ];
+
 
 let currentLevel = LEVELS[0];
 let currentLevelIndex = 0;
